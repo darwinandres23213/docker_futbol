@@ -1,0 +1,47 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    networks:
+      - red_futbolcloud
+    depends_on:
+      - db
+  db:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: zizufc_fcloud
+      MYSQL_USER: darwin
+      MYSQL_PASSWORD: darwin123..
+    networks:
+      - red_futbolcloud
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: darwin
+      PMA_PASSWORD: darwin123..
+    networks:
+      - red_futbolcloud
+    depends_on:
+      - db
+
+networks:
+  red_futbolcloud:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local
+
